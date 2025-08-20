@@ -1,0 +1,13 @@
+@use "./variables" as *;
+
+@mixin respond-to($device) {
+  @if $device == mobile {
+    @media (max-width: $breakpoint-mobile) {
+      @content;
+    }
+  } @else if $device == tablet {
+    @media (max-width: $breakpoint-tablet) {
+      @content;
+    }
+  }
+}

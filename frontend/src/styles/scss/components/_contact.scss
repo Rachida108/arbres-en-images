@@ -1,0 +1,71 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.contact-container {
+  font-family: $font-primary;
+  background-color: $cream;
+  color: $brown;
+  padding: $font-size-xl;
+  max-width: 600px;
+  margin: 0 auto;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 500;
+      color: $brown;
+
+      input,
+      textarea {
+        margin-top: 0.5rem;
+        padding: 0.8rem;
+        border: 1px solid $brown;
+        border-radius: 8px;
+        font-family: $font-primary;
+        font-size: $font-size-base;
+        resize: vertical;
+      }
+
+      textarea {
+        min-height: 120px;
+      }
+    }
+
+    button {
+      align-self: flex-end;
+      padding: 0.8rem 2rem;
+      background-color: $kaki;
+      color: $cream;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: darken($kaki, 8%);
+      }
+    }
+  }
+}
+
+.form-container {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+}

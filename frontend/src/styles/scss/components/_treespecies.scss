@@ -1,0 +1,8 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+#result {
+  text-align: center;
+  font-family: $font-primary;
+  color: $brown;
+}

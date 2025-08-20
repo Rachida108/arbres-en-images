@@ -1,0 +1,29 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.site-footer {
+  background-color: $kaki;
+  color: $cream;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-family: $font-primary;
+  margin-top: 50px;
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+
+    li a {
+      text-decoration: none;
+      color: $cream;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+* {
+    font-family: $font-primary;
+}
+
+body,
+html {
+  height: 100%;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1; // prend tout l'espace restant pour pousser le footer en bas
+}
+
+h1 {
+  font-family: $font-secondary;
+  font-size: $font-size-xxl;
+  color: $kaki;
+  text-align: center;
+}
+
+h2 {
+    font-family: $font-primary;
+    font-size: $font-size-large;
+    color: $kaki;
+    text-align: center;
+    margin-bottom: $font-size-xl;
+}
+
+.form-container {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1rem;
+    font-size: $font-size-small;
+  }
+}

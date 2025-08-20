@@ -1,0 +1,66 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: $cream;
+  color: $brown; 
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  font-family: $font-primary;
+}
+
+.modal-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  // gap: 1rem;
+}
+
+.modal-actions button {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .3s ease;
+
+  &:first-child {                         // bouton “Fermer”
+    background-color: $kaki;              
+    color: $cream;
+
+    &:hover { background-color: darken($kaki, 8%); }
+
+  }
+}
+
+.form-container {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1rem;
+    font-size: $font-size-small;
+  }
+}

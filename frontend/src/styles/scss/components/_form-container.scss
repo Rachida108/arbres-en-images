@@ -1,0 +1,86 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+@mixin form-container {
+  font-family: $font-primary;
+  background-color: $cream;
+  color: $brown;
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+
+  // h2 {
+  //   font-family: $font-secondary;
+  //   font-size: $font-size-xxl;
+  //   color: $kaki;
+  //   text-align: center;
+  //   margin-bottom: 2rem;
+  // }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 500;
+
+      input,
+      textarea,
+      select {
+        margin-top: 0.5rem;
+        padding: 0.8rem;
+        border: 1px solid $brown;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: $font-size-base;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+    }
+
+    button {
+      align-self: flex-end;
+      padding: 0.8rem 2rem;
+      background-color: $kaki;
+      color: $cream;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: $kaki;
+      }
+    }
+  }
+}
+
+.contact-container {
+  @include form-container;
+}
+.auth-container {
+  @include form-container;
+}
+
+.form-container {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+
+  @include respond-to(mobile) {
+    padding: 1rem;
+    font-size: $font-size-small;
+  }
+}
